@@ -16,8 +16,8 @@ list_skills() {
         filename=$(basename "$skill_file" .md)
         [ "$filename" = "README" ] && continue
 
-        # Extract description from front matter
-        description=$(grep -A 1 "^description:" "$skill_file" | tail -1 | sed 's/^"//;s/"$//')
+        # Extract description from front matter (grab text between first pair of quotes on description: line)
+        description=$(sed -n '/^description:/{ s/^description: *"//; s/"$//; s/\(.\{80\}\).*/\1.../; p; }' "$skill_file")
         echo "  - $filename: $description"
     done
 }
